@@ -3,6 +3,9 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <link rel="apple-touch-icon" href="afk_logo.png" />
   <title>AFK Furniture Pulls & Tracking</title>
   <!-- Tailwind CSS -->
   <script src="https://cdn.tailwindcss.com"></script>
@@ -25,10 +28,16 @@
   </script>
   <style>
     /* Custom scrollbar & subtle utility styles */
+    html, body {
+      max-width: 100%;
+      overflow-x: hidden;
+    }
+
     body {
       background-color: #0f1117;
       color: #f1f5f9;
       font-family: 'Inter', sans-serif;
+      -webkit-text-size-adjust: 100%;
     }
 
     /* Hide default number input spinners for cleaner controls */
@@ -101,19 +110,13 @@
     <header class="pb-5 mb-6 border-b border-slate-800/90 space-y-4">
       <!-- Row 1: Main Header (Logo + Title) -->
       <div class="flex items-center gap-3.5">
-        <div class="shrink-0 flex items-center">
+        <div id="logo-wrapper" class="shrink-0 flex items-center">
           <img
             src="afk_logo.png"
             alt="AFK Arena Logo"
             class="h-12 sm:h-14 w-auto object-contain rounded drop-shadow-[0_2px_10px_rgba(139,92,246,0.35)]"
-            onerror="this.style.display='none'; this.nextElementSibling.classList.remove('hidden'); this.nextElementSibling.classList.add('flex');"
+            onerror="document.getElementById('logo-wrapper').style.display='none';"
           />
-          <!-- Fallback Furniture / Chest SVG Icon if local image is unavailable -->
-          <div class="hidden w-11 h-11 rounded-xl bg-gradient-to-br from-indigo-500 to-purple-600 items-center justify-center shadow-lg shadow-indigo-500/20">
-            <svg class="w-6 h-6 text-white" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-              <path stroke-linecap="round" stroke-linejoin="round" d="M20 7l-8-4-8 4m16 0l-8 4m8-4v10l-8 4m0-10L4 7m8 4v10M4 7v10l8 4" />
-            </svg>
-          </div>
         </div>
         <div>
           <h1 class="text-2xl sm:text-3xl font-extrabold tracking-tight text-white leading-tight">
@@ -202,7 +205,7 @@
             </svg>
             Import .JSON
           </label>
-          <input id="input-import-json" type="file" accept=".json,application/json" class="hidden" />
+          <input id="input-import-json" type="file" class="hidden" />
 
           <button
             id="btn-copy-json"
@@ -251,7 +254,7 @@
             type="text"
             placeholder="e.g., Rem, Emilia, AShemira..."
             required
-            class="w-full px-3 py-2 rounded-xl bg-[#0f1117] border border-slate-700 text-white placeholder-slate-500 text-sm focus:outline-none focus:border-indigo-500 focus:ring-1 focus:ring-indigo-500"
+            class="w-full px-3 py-2.5 sm:py-2 rounded-xl bg-[#0f1117] border border-slate-700 text-white placeholder-slate-500 text-base sm:text-sm focus:outline-none focus:border-indigo-500 focus:ring-1 focus:ring-indigo-500"
           />
         </div>
         <div class="grid grid-cols-2 sm:col-span-3 gap-2">
@@ -262,11 +265,12 @@
             <input
               id="new-hero-owned"
               type="number"
+              inputmode="numeric"
               min="0"
               max="999"
               value="0"
               required
-              class="w-full px-2.5 py-2 rounded-xl bg-[#0f1117] border border-slate-700 text-white font-mono text-sm focus:outline-none focus:border-indigo-500 focus:ring-1 focus:ring-indigo-500"
+              class="w-full px-2.5 py-2.5 sm:py-2 rounded-xl bg-[#0f1117] border border-slate-700 text-white font-mono text-base sm:text-sm focus:outline-none focus:border-indigo-500 focus:ring-1 focus:ring-indigo-500"
             />
           </div>
           <div>
@@ -276,11 +280,12 @@
             <input
               id="new-hero-needs"
               type="number"
+              inputmode="numeric"
               min="0"
               max="999"
               value="0"
               required
-              class="w-full px-2.5 py-2 rounded-xl bg-[#0f1117] border border-slate-700 text-white font-mono text-sm focus:outline-none focus:border-indigo-500 focus:ring-1 focus:ring-indigo-500"
+              class="w-full px-2.5 py-2.5 sm:py-2 rounded-xl bg-[#0f1117] border border-slate-700 text-white font-mono text-base sm:text-sm focus:outline-none focus:border-indigo-500 focus:ring-1 focus:ring-indigo-500"
             />
           </div>
         </div>
@@ -291,7 +296,7 @@
             </label>
             <select
               id="new-tier-large"
-              class="w-full px-2 py-2 rounded-xl bg-[#0f1117] border border-slate-700 text-white font-mono text-sm focus:outline-none focus:border-indigo-500"
+              class="w-full px-2 py-2.5 sm:py-2 rounded-xl bg-[#0f1117] border border-slate-700 text-white font-mono text-base sm:text-sm focus:outline-none focus:border-indigo-500"
             >
               <option value="0" selected>0</option>
               <option value="1">1</option>
@@ -305,7 +310,7 @@
             </label>
             <select
               id="new-tier-small"
-              class="w-full px-2 py-2 rounded-xl bg-[#0f1117] border border-slate-700 text-white font-mono text-sm focus:outline-none focus:border-indigo-500"
+              class="w-full px-2 py-2.5 sm:py-2 rounded-xl bg-[#0f1117] border border-slate-700 text-white font-mono text-base sm:text-sm focus:outline-none focus:border-indigo-500"
             >
               <option value="0" selected>0</option>
               <option value="1">1</option>
@@ -319,7 +324,7 @@
             </label>
             <select
               id="new-tier-hanging"
-              class="w-full px-2 py-2 rounded-xl bg-[#0f1117] border border-slate-700 text-white font-mono text-sm focus:outline-none focus:border-indigo-500"
+              class="w-full px-2 py-2.5 sm:py-2 rounded-xl bg-[#0f1117] border border-slate-700 text-white font-mono text-base sm:text-sm focus:outline-none focus:border-indigo-500"
             >
               <option value="0" selected>0</option>
               <option value="1">1</option>
@@ -332,7 +337,7 @@
           <button
             id="btn-add-hero"
             type="submit"
-            class="w-full px-4 py-2 rounded-xl bg-indigo-600 hover:bg-indigo-500 active:bg-indigo-700 text-white font-semibold text-sm transition cursor-pointer inline-flex items-center justify-center gap-1.5 shadow-lg shadow-indigo-600/20"
+            class="w-full px-4 py-2.5 sm:py-2 rounded-xl bg-indigo-600 hover:bg-indigo-500 active:bg-indigo-700 text-white font-semibold text-sm transition cursor-pointer inline-flex items-center justify-center gap-1.5 shadow-lg shadow-indigo-600/20"
           >
             <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
               <path stroke-linecap="round" stroke-linejoin="round" d="M12 4v16m8-8H4" />
@@ -850,7 +855,7 @@
                 data-action="edit-name-input"
                 data-id="${escapeHtml(hero.id)}"
                 value="${escapeHtml(hero.name)}"
-                class="w-full px-2 py-1 rounded-lg bg-[#0f1117] border border-indigo-500 text-white text-sm font-semibold focus:outline-none"
+                class="w-full px-2.5 py-1.5 md:py-1 rounded-lg bg-[#0f1117] border border-indigo-500 text-white text-base md:text-sm font-semibold focus:outline-none"
               />`
             : `<div class="flex items-center gap-2 min-w-0">
                 <span class="text-xs font-mono text-slate-500 w-5 shrink-0">${index + 1}.</span>
@@ -859,7 +864,7 @@
                   data-action="start-edit"
                   data-id="${escapeHtml(hero.id)}"
                   title="Click to edit hero name, owned, or needs"
-                  class="text-left font-bold text-sm truncate cursor-pointer hover:text-indigo-300 transition ${isMaxed ? 'text-red-200' : 'text-white'}"
+                  class="text-left font-bold text-base md:text-sm truncate cursor-pointer hover:text-indigo-300 transition ${isMaxed ? 'text-red-200' : 'text-white'}"
                 >${escapeHtml(hero.name)}</button>
               </div>`;
 
@@ -867,19 +872,20 @@
           const ownedCellHtml = isEditing
             ? `<input
                 type="number"
+                inputmode="numeric"
                 min="0"
                 max="999"
                 data-action="edit-owned-input"
                 data-id="${escapeHtml(hero.id)}"
                 value="${hero.owned}"
-                class="w-14 mx-auto text-center px-1.5 py-1 rounded-lg bg-[#0f1117] border border-indigo-500 text-white font-mono text-xs font-bold focus:outline-none"
+                class="w-16 md:w-14 md:mx-auto text-center px-1.5 py-1 rounded-lg bg-[#0f1117] border border-indigo-500 text-white font-mono text-base md:text-xs font-bold focus:outline-none"
               />`
             : `<button
                 type="button"
                 data-action="start-edit"
                 data-id="${escapeHtml(hero.id)}"
                 title="Owned furniture count (click to edit)"
-                class="inline-flex items-center justify-center min-w-[2.25rem] px-2 py-0.5 rounded-md font-mono font-bold text-xs cursor-pointer transition ${
+                class="inline-flex items-center justify-center min-w-[2.5rem] md:min-w-[2.25rem] px-2.5 py-1 md:px-2 md:py-0.5 rounded-md font-mono font-bold text-sm md:text-xs cursor-pointer transition ${
                   isMaxed
                     ? 'bg-red-950/50 text-red-200 border border-red-500/30'
                     : 'bg-[#0f1117]/90 text-emerald-300 border border-slate-700/80 hover:border-indigo-500/60'
@@ -890,19 +896,20 @@
           const needsCellHtml = isEditing
             ? `<input
                 type="number"
+                inputmode="numeric"
                 min="0"
                 max="999"
                 data-action="edit-needs-input"
                 data-id="${escapeHtml(hero.id)}"
                 value="${hero.needs}"
-                class="w-14 mx-auto text-center px-1.5 py-1 rounded-lg bg-[#0f1117] border border-indigo-500 text-white font-mono text-xs font-bold focus:outline-none"
+                class="w-16 md:w-14 md:mx-auto text-center px-1.5 py-1 rounded-lg bg-[#0f1117] border border-indigo-500 text-white font-mono text-base md:text-xs font-bold focus:outline-none"
               />`
             : `<button
                 type="button"
                 data-action="start-edit"
                 data-id="${escapeHtml(hero.id)}"
                 title="Click to edit Needs"
-                class="inline-flex items-center justify-center min-w-[2.25rem] px-2 py-0.5 rounded-md font-mono font-bold text-xs cursor-pointer transition ${
+                class="inline-flex items-center justify-center min-w-[2.5rem] md:min-w-[2.25rem] px-2.5 py-1 md:px-2 md:py-0.5 rounded-md font-mono font-bold text-sm md:text-xs cursor-pointer transition ${
                   isMaxed
                     ? 'bg-red-950/70 text-red-200 border border-red-500/40'
                     : 'bg-[#0f1117] text-slate-200 border border-slate-700/80 hover:border-indigo-500/60'
@@ -911,23 +918,24 @@
 
           // Pulls Controls Cell (- button, input, prominent + button)
           const pullsCellHtml = `
-            <div class="inline-flex items-center justify-center gap-1.5">
+            <div class="inline-flex items-center justify-center gap-2 md:gap-1.5">
               <button
                 type="button"
                 data-action="decrement"
                 data-id="${escapeHtml(hero.id)}"
                 aria-label="Decrease pulls for ${escapeHtml(hero.name)}"
-                class="w-7 h-7 rounded-lg bg-[#0f1117] hover:bg-slate-800 active:scale-95 border border-slate-700 text-slate-300 font-bold text-sm flex items-center justify-center transition cursor-pointer select-none"
+                class="w-9 h-9 md:w-7 md:h-7 rounded-lg bg-[#0f1117] hover:bg-slate-800 active:scale-95 border border-slate-700 text-slate-300 font-bold text-base md:text-sm flex items-center justify-center transition cursor-pointer select-none"
               >&minus;</button>
               <input
                 type="number"
+                inputmode="numeric"
                 min="0"
                 max="999"
                 data-action="set-pulls"
                 data-id="${escapeHtml(hero.id)}"
                 value="${hero.pulls}"
                 aria-label="Pulls count for ${escapeHtml(hero.name)}"
-                class="w-12 h-7 text-center rounded-lg font-mono font-bold text-xs focus:outline-none focus:ring-2 focus:ring-indigo-500 ${
+                class="w-14 h-9 md:w-12 md:h-7 text-center rounded-lg font-mono font-bold text-base md:text-xs focus:outline-none focus:ring-2 focus:ring-indigo-500 ${
                   isMaxed
                     ? 'bg-red-950/80 border border-red-400 text-red-100'
                     : 'bg-[#0f1117] border border-slate-700 text-white'
@@ -938,7 +946,7 @@
                 data-action="increment"
                 data-id="${escapeHtml(hero.id)}"
                 aria-label="Increase pulls for ${escapeHtml(hero.name)}"
-                class="w-8 h-7 rounded-lg font-extrabold text-base flex items-center justify-center transition active:scale-95 cursor-pointer select-none shadow-sm ${
+                class="w-10 h-9 md:w-8 md:h-7 rounded-lg font-extrabold text-lg md:text-base flex items-center justify-center transition active:scale-95 cursor-pointer select-none shadow-sm ${
                   isMaxed
                     ? 'bg-red-600 hover:bg-red-500 text-white shadow-red-600/30'
                     : 'bg-indigo-600 hover:bg-indigo-500 text-white shadow-indigo-600/25'
@@ -949,10 +957,10 @@
 
           // Status Badge
           const statusBadgeHtml = isMaxed
-            ? `<span class="badge-stop inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-red-600 text-white font-extrabold text-[10px] tracking-wider uppercase shadow-sm">
+            ? `<span class="badge-stop inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full bg-red-600 text-white font-extrabold text-[10px] tracking-wider uppercase shadow-sm">
                 STOP
               </span>`
-            : `<span class="inline-flex items-center px-2 py-0.5 rounded-full bg-slate-800/80 text-slate-400 font-mono text-[10px]">
+            : `<span class="inline-flex items-center px-2.5 py-0.5 rounded-full bg-slate-800/80 text-slate-400 font-mono text-[11px] md:text-[10px]">
                 ${Math.max(0, hero.needs - hero.pulls)} left
               </span>`;
 
@@ -962,21 +970,21 @@
                 type="button"
                 data-action="save-edit"
                 data-id="${escapeHtml(hero.id)}"
-                class="px-2 py-1 rounded-md bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-semibold transition cursor-pointer"
+                class="px-3 py-1.5 md:px-2 md:py-1 rounded-md bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-semibold transition cursor-pointer"
               >Save</button>
               <button
                 type="button"
                 data-action="cancel-edit"
-                class="px-2 py-1 rounded-md bg-slate-700 hover:bg-slate-600 text-slate-200 text-xs font-medium transition cursor-pointer"
+                class="px-3 py-1.5 md:px-2 md:py-1 rounded-md bg-slate-700 hover:bg-slate-600 text-slate-200 text-xs font-medium transition cursor-pointer"
               >Cancel</button>`
-            : `<div class="inline-flex items-center gap-1">
+            : `<div class="inline-flex items-center gap-2 md:gap-1">
                 <button
                   type="button"
                   data-action="apply-pulls"
                   data-id="${escapeHtml(hero.id)}"
                   ${!hasPulls ? 'disabled' : ''}
                   title="Subtract Pulls from Needs, add Pulls to Owned, and reset Pulls to 0"
-                  class="px-2.5 py-1 rounded-lg font-semibold text-xs transition cursor-pointer ${
+                  class="px-3.5 py-1.5 md:px-2.5 md:py-1 rounded-lg font-semibold text-xs transition cursor-pointer ${
                     hasPulls
                       ? 'bg-emerald-600 hover:bg-emerald-500 active:scale-95 text-white shadow-sm shadow-emerald-600/25'
                       : 'bg-slate-800/60 text-slate-500 border border-slate-700/60 cursor-not-allowed'
@@ -987,9 +995,9 @@
                   data-action="start-edit"
                   data-id="${escapeHtml(hero.id)}"
                   title="Edit Hero"
-                  class="p-1 rounded-md text-slate-400 hover:text-indigo-300 hover:bg-slate-800 transition cursor-pointer"
+                  class="p-2 md:p-1 rounded-md text-slate-400 hover:text-indigo-300 hover:bg-slate-800 transition cursor-pointer"
                 >
-                  <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                  <svg class="w-4 h-4 md:w-3.5 md:h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
                     <path stroke-linecap="round" stroke-linejoin="round" d="M15.232 5.232l3.536 3.536m-2.036-5.036a2.5 2.5 0 113.536 3.536L6.5 21.036H3v-3.572L16.732 3.732z" />
                   </svg>
                 </button>
@@ -998,50 +1006,50 @@
                   data-action="delete"
                   data-id="${escapeHtml(hero.id)}"
                   title="Remove Hero"
-                  class="p-1 rounded-md text-slate-400 hover:text-red-400 hover:bg-red-950/50 transition cursor-pointer"
+                  class="p-2 md:p-1 rounded-md text-slate-400 hover:text-red-400 hover:bg-red-950/50 transition cursor-pointer"
                 >
-                  <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                  <svg class="w-4 h-4 md:w-3.5 md:h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
                     <path stroke-linecap="round" stroke-linejoin="round" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16" />
                   </svg>
                 </button>
               </div>`;
 
           return `
-            <div class="${rowClasses} px-4 sm:px-5 py-1.5 grid grid-cols-1 md:grid-cols-12 items-center gap-1.5 md:gap-2">
-              <!-- Col 1: Order -->
+            <div class="${rowClasses} px-4 sm:px-5 py-3 md:py-1.5 grid grid-cols-2 md:grid-cols-12 items-center gap-x-3 gap-y-2.5 md:gap-2">
+              <!-- Col 1: Order (Desktop) -->
               <div class="hidden md:flex md:col-span-1 items-center">
                 ${orderCellHtml}
               </div>
 
               <!-- Col 2: Hero Name -->
-              <div class="md:col-span-3 flex items-center justify-between md:justify-start gap-2">
+              <div class="col-span-2 md:col-span-3 flex items-center justify-between md:justify-start gap-2 min-w-0">
                 ${nameCellHtml}
-                <div class="flex items-center gap-1.5 md:hidden">
+                <div class="flex items-center gap-1.5 md:hidden shrink-0">
                   ${statusBadgeHtml}
                   ${orderCellHtml}
                 </div>
               </div>
 
               <!-- Col 3: Owned -->
-              <div class="md:col-span-1 flex items-center justify-between md:justify-center">
-                <span class="md:hidden text-xs font-semibold uppercase tracking-wider text-slate-400">Owned:</span>
+              <div class="col-span-1 md:col-span-1 flex items-center justify-between md:justify-center bg-[#0f1117]/60 md:bg-transparent px-3 py-1.5 md:p-0 rounded-xl border border-slate-800/80 md:border-0">
+                <span class="md:hidden text-xs font-semibold uppercase tracking-wider text-slate-400">Owned</span>
                 ${ownedCellHtml}
               </div>
 
               <!-- Col 4: Needs -->
-              <div class="md:col-span-1 flex items-center justify-between md:justify-center">
-                <span class="md:hidden text-xs font-semibold uppercase tracking-wider text-slate-400">Needs:</span>
+              <div class="col-span-1 md:col-span-1 flex items-center justify-between md:justify-center bg-[#0f1117]/60 md:bg-transparent px-3 py-1.5 md:p-0 rounded-xl border border-slate-800/80 md:border-0">
+                <span class="md:hidden text-xs font-semibold uppercase tracking-wider text-slate-400">Needs</span>
                 ${needsCellHtml}
               </div>
 
               <!-- Col 5: Pulls -->
-              <div class="md:col-span-3 flex items-center justify-between md:justify-center">
+              <div class="col-span-2 md:col-span-3 flex items-center justify-between md:justify-center">
                 <span class="md:hidden text-xs font-semibold uppercase tracking-wider text-slate-400">Pulls:</span>
                 ${pullsCellHtml}
               </div>
 
               <!-- Col 6: Status & Actions (Apply, Edit, Delete) -->
-              <div class="md:col-span-3 flex items-center justify-between md:justify-end gap-1.5 pt-1 md:pt-0 border-t md:border-t-0 border-slate-800/60">
+              <div class="col-span-2 md:col-span-3 flex items-center justify-end gap-1.5 pt-2 md:pt-0 border-t md:border-t-0 border-slate-800/60">
                 <div class="hidden md:block">${statusBadgeHtml}</div>
                 ${actionButtonsHtml}
               </div>
@@ -1105,13 +1113,13 @@
                 .join('');
               return `
                 <div class="inline-flex items-center gap-1" title="${slot.title} Tier (0-3)">
-                  <span class="text-[10px] font-bold text-slate-400">${slot.label}:</span>
+                  <span class="text-[11px] md:text-[10px] font-bold text-slate-400">${slot.label}:</span>
                   <select
                     data-action="set-tier"
                     data-slot="${slot.key}"
                     data-id="${escapeHtml(hero.id)}"
                     aria-label="${escapeHtml(hero.name)} ${slot.title} Tier"
-                    class="h-7 px-1.5 rounded-md bg-[#0f1117] border border-slate-700 text-slate-200 font-mono text-xs font-bold focus:outline-none focus:border-indigo-500 cursor-pointer"
+                    class="h-8 md:h-7 px-2 md:px-1.5 rounded-md bg-[#0f1117] border border-slate-700 text-slate-200 font-mono text-base md:text-xs font-bold focus:outline-none focus:border-indigo-500 cursor-pointer"
                   >
                     ${optionsHtml}
                   </select>
@@ -1156,16 +1164,16 @@
                   : 'bg-indigo-600 hover:bg-indigo-500 text-white';
 
               return `
-                <div class="inline-flex flex-nowrap items-center shrink-0 gap-0.5 rounded-lg border px-1 py-0.5 transition ${slotBoxClass}" title="${slot.title}: ${currentVal} / ${targetVal}${isSlotMaxed ? ' (DONE)' : ''}">
+                <div class="inline-flex flex-nowrap items-center shrink-0 gap-1 md:gap-0.5 rounded-lg border px-1.5 py-1 md:px-1 md:py-0.5 transition ${slotBoxClass}" title="${slot.title}: ${currentVal} / ${targetVal}${isSlotMaxed ? ' (DONE)' : ''}">
                   <button
                     type="button"
                     data-action="dec-current"
                     data-slot="${slot.key}"
                     data-id="${escapeHtml(hero.id)}"
                     aria-label="Decrease ${slot.title} for ${escapeHtml(hero.name)}"
-                    class="w-5 h-5 shrink-0 rounded text-slate-300 hover:bg-slate-800/80 text-xs font-bold flex items-center justify-center cursor-pointer select-none"
+                    class="w-7 h-7 md:w-5 md:h-5 shrink-0 rounded text-slate-300 hover:bg-slate-800/80 text-sm md:text-xs font-bold flex items-center justify-center cursor-pointer select-none"
                   >&minus;</button>
-                  <span class="min-w-[1.25rem] text-center font-mono font-extrabold text-xs px-0.5">
+                  <span class="min-w-[1.4rem] md:min-w-[1.25rem] text-center font-mono font-extrabold text-sm md:text-xs px-0.5">
                     ${currentVal}
                   </span>
                   <button
@@ -1174,7 +1182,7 @@
                     data-slot="${slot.key}"
                     data-id="${escapeHtml(hero.id)}"
                     aria-label="Increase ${slot.title} for ${escapeHtml(hero.name)}"
-                    class="w-5 h-5 shrink-0 rounded text-xs font-extrabold flex items-center justify-center transition active:scale-95 cursor-pointer select-none ${plusBtnClass}"
+                    class="w-7 h-7 md:w-5 md:h-5 shrink-0 rounded text-sm md:text-xs font-extrabold flex items-center justify-center transition active:scale-95 cursor-pointer select-none ${plusBtnClass}"
                   >+</button>
                 </div>
                 ${sIdx < 2 ? '<span class="text-slate-600 font-mono font-bold text-xs shrink-0">-</span>' : ''}
@@ -1202,20 +1210,20 @@
               : '';
 
           return `
-            <div class="${rowClasses} px-4 sm:px-5 py-1.5 grid grid-cols-1 md:grid-cols-12 items-center gap-1.5 md:gap-2">
+            <div class="${rowClasses} px-4 sm:px-5 py-3 md:py-1.5 grid grid-cols-1 md:grid-cols-12 items-center gap-2.5 md:gap-2">
               <!-- Col 1: Hero Name -->
               <div class="md:col-span-2 flex items-center justify-between md:justify-start gap-2 min-w-0">
                 <div class="flex items-center gap-1.5 min-w-0">
                   <span class="text-xs font-mono text-slate-500 w-5 shrink-0">${index + 1}.</span>
-                  <span class="font-bold text-sm truncate ${hasDupeMismatch ? 'text-amber-200' : allTargetsMet ? 'text-emerald-200' : 'text-white'}">${escapeHtml(hero.name)}</span>
+                  <span class="font-bold text-base md:text-sm truncate ${hasDupeMismatch ? 'text-amber-200' : allTargetsMet ? 'text-emerald-200' : 'text-white'}">${escapeHtml(hero.name)}</span>
                 </div>
-                <div class="md:hidden">${statusPillHtml}</div>
+                <div class="md:hidden shrink-0">${statusPillHtml}</div>
               </div>
 
               <!-- Col 2: Tiers (Large / Small / Hanging: 0..3) -->
-              <div class="md:col-span-3 flex items-center justify-between md:justify-center gap-1.5">
+              <div class="md:col-span-3 flex flex-wrap items-center justify-between md:justify-center gap-1.5">
                 <span class="md:hidden text-xs font-semibold uppercase tracking-wider text-slate-400">Tiers (L/S/H):</span>
-                <div class="inline-flex flex-nowrap items-center gap-1.5">
+                <div class="inline-flex flex-nowrap items-center gap-2 md:gap-1.5">
                   ${tierControlsHtml}
                 </div>
               </div>
@@ -1227,9 +1235,9 @@
               </div>
 
               <!-- Col 4: Current: #-#-# with + buttons & fixed-width status slot (strictly aligned across all rows) -->
-              <div class="md:col-span-5 flex items-center justify-between md:justify-end gap-1.5 pt-1 md:pt-0 border-t md:border-t-0 border-slate-800/60">
-                <span class="md:hidden text-xs font-semibold uppercase tracking-wider text-slate-400">Current:</span>
-                <div class="inline-flex flex-nowrap items-center whitespace-nowrap gap-1">
+              <div class="md:col-span-5 flex flex-col sm:flex-row sm:items-center justify-between md:justify-end gap-2 md:gap-1.5 pt-2 md:pt-0 border-t md:border-t-0 border-slate-800/60">
+                <span class="md:hidden text-xs font-semibold uppercase tracking-wider text-slate-400">Current (L - S - H):</span>
+                <div class="inline-flex flex-nowrap items-center justify-between sm:justify-start whitespace-nowrap gap-1.5 md:gap-1">
                   <span class="hidden lg:inline text-[10px] uppercase tracking-wider text-slate-400 font-semibold mr-0.5 shrink-0">Current:</span>
                   ${currentSlotsHtml}
                 </div>
