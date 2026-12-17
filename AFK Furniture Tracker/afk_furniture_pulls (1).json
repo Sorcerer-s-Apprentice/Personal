@@ -1,0 +1,594 @@
+[
+  {
+    "name": "AEluard",
+    "owned": 24,
+    "needs": 6,
+    "pulls": 0,
+    "tiers": {
+      "large": 2,
+      "small": 1,
+      "hanging": 2
+    },
+    "current": {
+      "large": 6,
+      "small": 9,
+      "hanging": 0
+    }
+  },
+  {
+    "name": "Dracula",
+    "owned": 30,
+    "needs": 3,
+    "pulls": 0,
+    "tiers": {
+      "large": 1,
+      "small": 2,
+      "hanging": 1
+    },
+    "current": {
+      "large": 9,
+      "small": 3,
+      "hanging": 9
+    }
+  },
+  {
+    "name": "Hestia",
+    "owned": 10,
+    "needs": 0,
+    "pulls": 0,
+    "tiers": {
+      "large": 0,
+      "small": 0,
+      "hanging": 0
+    },
+    "current": {
+      "large": 0,
+      "small": 0,
+      "hanging": 0
+    }
+  },
+  {
+    "name": "Ais",
+    "owned": 6,
+    "needs": 3,
+    "pulls": 0,
+    "tiers": {
+      "large": 0,
+      "small": 0,
+      "hanging": 0
+    },
+    "current": {
+      "large": 0,
+      "small": 0,
+      "hanging": 0
+    }
+  },
+  {
+    "name": "Hybris",
+    "owned": 17,
+    "needs": 13,
+    "pulls": 0,
+    "tiers": {
+      "large": 1,
+      "small": 1,
+      "hanging": 3
+    },
+    "current": {
+      "large": 8,
+      "small": 0,
+      "hanging": 0
+    }
+  },
+  {
+    "name": "Kaelon",
+    "owned": 20,
+    "needs": 13,
+    "pulls": 0,
+    "tiers": {
+      "large": 2,
+      "small": 1,
+      "hanging": 1
+    },
+    "current": {
+      "large": 0,
+      "small": 9,
+      "hanging": 2
+    }
+  },
+  {
+    "name": "Levi",
+    "owned": 17,
+    "needs": 13,
+    "pulls": 0,
+    "tiers": {
+      "large": 2,
+      "small": 2,
+      "hanging": 1
+    },
+    "current": {
+      "large": 0,
+      "small": 0,
+      "hanging": 8
+    }
+  },
+  {
+    "name": "Ody",
+    "owned": 10,
+    "needs": 11,
+    "pulls": 0,
+    "tiers": {
+      "large": 3,
+      "small": 1,
+      "hanging": 0
+    },
+    "current": {
+      "large": 0,
+      "small": 1,
+      "hanging": 0
+    }
+  },
+  {
+    "name": "Tavriel",
+    "owned": 15,
+    "needs": 3,
+    "pulls": 0,
+    "tiers": {
+      "large": 0,
+      "small": 1,
+      "hanging": 0
+    },
+    "current": {
+      "large": 0,
+      "small": 6,
+      "hanging": 0
+    }
+  },
+  {
+    "name": "Thalassa",
+    "owned": 14,
+    "needs": 19,
+    "pulls": 0,
+    "tiers": {
+      "large": 2,
+      "small": 1,
+      "hanging": 0
+    },
+    "current": {
+      "large": 0,
+      "small": 5,
+      "hanging": 0
+    }
+  },
+  {
+    "name": "Athena",
+    "owned": 10,
+    "needs": 26,
+    "pulls": 0,
+    "tiers": {
+      "large": 3,
+      "small": 1,
+      "hanging": 2
+    },
+    "current": {
+      "large": 0,
+      "small": 1,
+      "hanging": 0
+    }
+  },
+  {
+    "name": "Selene",
+    "owned": 9,
+    "needs": 12,
+    "pulls": 0,
+    "tiers": {
+      "large": 1,
+      "small": 3,
+      "hanging": 0
+    },
+    "current": {
+      "large": 0,
+      "small": 0,
+      "hanging": 0
+    }
+  },
+  {
+    "name": "Sion",
+    "owned": 14,
+    "needs": 13,
+    "pulls": 0,
+    "tiers": {
+      "large": 2,
+      "small": 1,
+      "hanging": 3
+    },
+    "current": {
+      "large": 0,
+      "small": 5,
+      "hanging": 0
+    }
+  },
+  {
+    "name": "Gavus",
+    "owned": 18,
+    "needs": 15,
+    "pulls": 0,
+    "tiers": {
+      "large": 1,
+      "small": 2,
+      "hanging": 1
+    },
+    "current": {
+      "large": 9,
+      "small": 0,
+      "hanging": 0
+    }
+  },
+  {
+    "name": "Judy",
+    "owned": 9,
+    "needs": 21,
+    "pulls": 0,
+    "tiers": {
+      "large": 2,
+      "small": 1,
+      "hanging": 2
+    },
+    "current": {
+      "large": 0,
+      "small": 0,
+      "hanging": 0
+    }
+  },
+  {
+    "name": "Kyno",
+    "owned": 9,
+    "needs": 15,
+    "pulls": 0,
+    "tiers": {
+      "large": 2,
+      "small": 0,
+      "hanging": 1
+    },
+    "current": {
+      "large": 0,
+      "small": 0,
+      "hanging": 0
+    }
+  },
+  {
+    "name": "Skylan",
+    "owned": 12,
+    "needs": 12,
+    "pulls": 0,
+    "tiers": {
+      "large": 1,
+      "small": 2,
+      "hanging": 0
+    },
+    "current": {
+      "large": 3,
+      "small": 0,
+      "hanging": 0
+    }
+  },
+  {
+    "name": "Talimar",
+    "owned": 9,
+    "needs": 9,
+    "pulls": 0,
+    "tiers": {
+      "large": 0,
+      "small": 0,
+      "hanging": 1
+    },
+    "current": {
+      "large": 0,
+      "small": 0,
+      "hanging": 0
+    }
+  },
+  {
+    "name": "Zohra",
+    "owned": 12,
+    "needs": 15,
+    "pulls": 0,
+    "tiers": {
+      "large": 3,
+      "small": 1,
+      "hanging": 2
+    },
+    "current": {
+      "large": 0,
+      "small": 3,
+      "hanging": 0
+    }
+  },
+  {
+    "name": "Jerome",
+    "owned": 11,
+    "needs": 7,
+    "pulls": 0,
+    "tiers": {
+      "large": 0,
+      "small": 1,
+      "hanging": 0
+    },
+    "current": {
+      "large": 0,
+      "small": 2,
+      "hanging": 0
+    }
+  },
+  {
+    "name": "Laios",
+    "owned": 9,
+    "needs": 9,
+    "pulls": 0,
+    "tiers": {
+      "large": 1,
+      "small": 0,
+      "hanging": 0
+    },
+    "current": {
+      "large": 0,
+      "small": 0,
+      "hanging": 0
+    }
+  },
+  {
+    "name": "Lysander",
+    "owned": 9,
+    "needs": 9,
+    "pulls": 0,
+    "tiers": {
+      "large": 0,
+      "small": 0,
+      "hanging": 1
+    },
+    "current": {
+      "large": 0,
+      "small": 0,
+      "hanging": 0
+    }
+  },
+  {
+    "name": "Marcille",
+    "owned": 9,
+    "needs": 18,
+    "pulls": 0,
+    "tiers": {
+      "large": 2,
+      "small": 2,
+      "hanging": 2
+    },
+    "current": {
+      "large": 0,
+      "small": 0,
+      "hanging": 0
+    }
+  },
+  {
+    "name": "Medusa",
+    "owned": 11,
+    "needs": 13,
+    "pulls": 0,
+    "tiers": {
+      "large": 2,
+      "small": 1,
+      "hanging": 2
+    },
+    "current": {
+      "large": 0,
+      "small": 0,
+      "hanging": 2
+    }
+  },
+  {
+    "name": "Misfortis",
+    "owned": 9,
+    "needs": 12,
+    "pulls": 0,
+    "tiers": {
+      "large": 2,
+      "small": 2,
+      "hanging": 0
+    },
+    "current": {
+      "large": 0,
+      "small": 0,
+      "hanging": 0
+    }
+  },
+  {
+    "name": "Nyla",
+    "owned": 11,
+    "needs": 16,
+    "pulls": 0,
+    "tiers": {
+      "large": 1,
+      "small": 3,
+      "hanging": 2
+    },
+    "current": {
+      "large": 2,
+      "small": 0,
+      "hanging": 0
+    }
+  },
+  {
+    "name": "AThoran",
+    "owned": 9,
+    "needs": 24,
+    "pulls": 0,
+    "tiers": {
+      "large": 1,
+      "small": 2,
+      "hanging": 1
+    },
+    "current": {
+      "large": 0,
+      "small": 0,
+      "hanging": 0
+    }
+  },
+  {
+    "name": "Harvey",
+    "owned": 9,
+    "needs": 9,
+    "pulls": 0,
+    "tiers": {
+      "large": 1,
+      "small": 0,
+      "hanging": 0
+    },
+    "current": {
+      "large": 0,
+      "small": 0,
+      "hanging": 0
+    }
+  },
+  {
+    "name": "Hildwin",
+    "owned": 11,
+    "needs": 16,
+    "pulls": 0,
+    "tiers": {
+      "large": 1,
+      "small": 3,
+      "hanging": 2
+    },
+    "current": {
+      "large": 2,
+      "small": 0,
+      "hanging": 0
+    }
+  },
+  {
+    "name": "Serenmira",
+    "owned": 9,
+    "needs": 9,
+    "pulls": 0,
+    "tiers": {
+      "large": 0,
+      "small": 1,
+      "hanging": 0
+    },
+    "current": {
+      "large": 0,
+      "small": 0,
+      "hanging": 0
+    }
+  },
+  {
+    "name": "Maetria",
+    "owned": 20,
+    "needs": 7,
+    "pulls": 0,
+    "tiers": {
+      "large": 1,
+      "small": 2,
+      "hanging": 3
+    },
+    "current": {
+      "large": 9,
+      "small": 2,
+      "hanging": 0
+    }
+  },
+  {
+    "name": "Alna",
+    "owned": 10,
+    "needs": 8,
+    "pulls": 0,
+    "tiers": {
+      "large": 0,
+      "small": 0,
+      "hanging": 1
+    },
+    "current": {
+      "large": 0,
+      "small": 0,
+      "hanging": 1
+    }
+  },
+  {
+    "name": "Ivan",
+    "owned": 10,
+    "needs": 17,
+    "pulls": 0,
+    "tiers": {
+      "large": 2,
+      "small": 2,
+      "hanging": 2
+    },
+    "current": {
+      "large": 1,
+      "small": 0,
+      "hanging": 0
+    }
+  },
+  {
+    "name": "Lucilla",
+    "owned": 13,
+    "needs": 14,
+    "pulls": 0,
+    "tiers": {
+      "large": 0,
+      "small": 1,
+      "hanging": 1
+    },
+    "current": {
+      "large": 0,
+      "small": 0,
+      "hanging": 4
+    }
+  },
+  {
+    "name": "Tamrus",
+    "owned": 9,
+    "needs": 9,
+    "pulls": 0,
+    "tiers": {
+      "large": 0,
+      "small": 0,
+      "hanging": 1
+    },
+    "current": {
+      "large": 0,
+      "small": 0,
+      "hanging": 0
+    }
+  },
+  {
+    "name": "Velufira",
+    "owned": 9,
+    "needs": 18,
+    "pulls": 0,
+    "tiers": {
+      "large": 2,
+      "small": 1,
+      "hanging": 3
+    },
+    "current": {
+      "large": 0,
+      "small": 0,
+      "hanging": 0
+    }
+  },
+  {
+    "name": "Icariel",
+    "owned": 9,
+    "needs": 18,
+    "pulls": 0,
+    "tiers": {
+      "large": 2,
+      "small": 3,
+      "hanging": 1
+    },
+    "current": {
+      "large": 0,
+      "small": 0,
+      "hanging": 0
+    }
+  }
+]
